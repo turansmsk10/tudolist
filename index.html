@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <span class="nav-title">Tu Do</span>
+    </nav>
+
+    <div class="page-layout" id="page-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    &#9776;
+                </button>
+
+                <span class="sidebar-top-title">Menu</span>
+
+                <button class="theme-icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme"
+                    title="Toggle theme"></button>
+            </div>
+
+            <button class="sidebar-link active" data-view="tasks" onclick="setView('tasks',this)">
+                <span class="menu-icon">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg" focusable="false">
+                        <path
+                            d="M9 2.39a1.5 1.5 0 012 0l5.5 4.94c.32.28.5.69.5 1.12v7.05c0 .83-.67 1.5-1.5 1.5H13a1.5 1.5 0 01-1.5-1.5V12a.5.5 0 00-.5-.5H9a.5.5 0 00-.5.5v3.5c0 .83-.67 1.5-1.5 1.5H4.5A1.5 1.5 0 013 15.5V8.45c0-.43.18-.84.5-1.12L9 2.39zm1.33.74a.5.5 0 00-.66 0l-5.5 4.94a.5.5 0 00-.17.38v7.05c0 .28.22.5.5.5H7a.5.5 0 00.5-.5V12c0-.83.67-1.5 1.5-1.5h2c.83 0 1.5.67 1.5 1.5v3.5c0 .28.22.5.5.5h2.5a.5.5 0 00.5-.5V8.45a.5.5 0 00-.17-.38l-5.5-4.94z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="menu-text">Tasks</span>
+            </button>
+
+
+            <button class="sidebar-link" data-view="my-day" onclick="setView('my-day',this)">
+                <span class="menu-icon my-day-icon">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg" focusable="false">
+                        <path
+                            d="M10 2c.28 0 .5.22.5.5v1a.5.5 0 01-1 0v-1c0-.28.22-.5.5-.5zm0 12a4 4 0 100-8 4 4 0 000 8zm0-1a3 3 0 110-6 3 3 0 010 6zm7.5-2.5a.5.5 0 000-1h-1a.5.5 0 000 1h1zM10 16c.28 0 .5.22.5.5v1a.5.5 0 01-1 0v-1c0-.28.22-.5.5-.5zm-6.5-5.5a.5.5 0 000-1H2.46a.5.5 0 000 1H3.5zm.65-6.35c.2-.2.5-.2.7 0l1 1a.5.5 0 11-.7.7l-1-1a.5.5 0 010-.7zm.7 11.7a.5.5 0 01-.7-.7l1-1a.5.5 0 01.7.7l-1 1zm11-11.7a.5.5 0 00-.7 0l-1 1a.5.5 0 00.7.7l1-1a.5.5 0 000-.7zm-.7 11.7a.5.5 0 00.7-.7l-1-1a.5.5 0 00-.7.7l1 1z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="menu-text">My Day</span>
+            </button>
+
+            <button class="sidebar-link" data-view="important" onclick="setView('important', this)">
+                <span class="menu-icon">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg" focusable="false">
+                        <path
+                            d="M10 2.77l1.88 3.82c.15.3.43.51.76.56l4.21.61-3.05 2.97c-.24.23-.35.57-.29.9l.72 4.19-3.77-1.98a1 1 0 00-.93 0l-3.77 1.98.72-4.19a1 1 0 00-.29-.9L3.15 7.76l4.21-.61c.33-.05.61-.26.76-.56L10 2.77zm0-1.12a1 1 0 00-.9.56L7.23 6.03l-4.21.61a1 1 0 00-.55 1.7l3.05 2.97-.72 4.19a1 1 0 001.45 1.05L10 14.57l3.75 1.98a1 1 0 001.45-1.05l-.72-4.19 3.05-2.97a1 1 0 00-.55-1.7l-4.21-.61-1.88-3.82a1 1 0 00-.9-.56z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="menu-text">Important</span>
+            </button>
+
+            <button class="sidebar-link" data-view="planned" onclick="setView('planned', this)">
+                <span class="menu-icon">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg" focusable="false">
+                        <path
+                            d="M7 11a1 1 0 100-2 1 1 0 000 2zm1 2a1 1 0 11-2 0 1 1 0 012 0zm2-2a1 1 0 100-2 1 1 0 000 2zm1 2a1 1 0 11-2 0 1 1 0 012 0zm2-2a1 1 0 100-2 1 1 0 000 2zm4-5.5A2.5 2.5 0 0014.5 3h-9A2.5 2.5 0 003 5.5v9A2.5 2.5 0 005.5 17h9a2.5 2.5 0 002.5-2.5v-9zM4 7h12v7.5c0 .83-.67 1.5-1.5 1.5h-9A1.5 1.5 0 014 14.5V7zm1.5-3h9c.83 0 1.5.67 1.5 1.5V6H4v-.5C4 4.67 4.67 4 5.5 4z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="menu-text">Planned</span>
+            </button>
+
+
+        </aside>
+
+        <main class="page-content">
+            <div class="app">
+                <div class="header">
+                    <h1 id="page-title">to<span>-</span>do list<span>.</span></h1>
+
+                    <div class="header-controls">
+                        <select class="sort-select" onchange="setSort(this.value)">
+                            <option value="date-added">Date Added</option>
+                            <option value="deadline">By Deadline</option>
+                            <option value="priority">By Priority</option>
+                        </select>
+
+                        <select class="sort-select" onchange="setCategory(this.value)">
+                            <option value="all">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="add-form">
+
+                    <div class="input-row">
+                        <input type="text" class="inp" id="task-input" placeholder="Add a new task"
+                            onkeydown="if(event.key==='Enter')addTask()">
+                        <button class="add-btn" onclick="addTask()">+</button>
+                    </div>
+
+                    <div class="form-row">
+                        <select id="cat-select" class="inp">
+                            <option value="">Select a category</option>
+                            <option>Work</option>
+                            <option>Personal</option>
+                            <option>Shopping</option>
+                            <option>Health</option>
+                            <option>Education</option>
+                        </select>
+                        <select id="pri-select" class="inp">
+                            <option value="medium">Priority: Medium</option>
+                            <option value="high">Priority: High</option>
+                            <option value="low">Priority: Low</option>
+                        </select>
+                        <input type="text" class="inp" id="date-input" placeholder="Select a date"
+                            onpointerdown="openDateInput(event)" onblur="if(!this.value)this.type='text'"
+                            style="cursor: pointer;">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-total">0</div>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-active">0</div>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-done">0</div>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-due-soon">0</div>
+                    <span class="stat-label">Soon</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-overdue">0</div>
+                    <span class="stat-label">Overdue</span>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" class="inp" id="search-input" placeholder="Search tasks"
+                    oninput="setSearch(this.value)">
+            </div>
+
+            <div class="filters" id="filters">
+                <div class="filter-top">
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+                        <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+                        <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+                        <div class="filter-sep"></div>
+                        <button class="filter-btn" onclick="setFilter('high',this)">High Priority</button>
+                    </div>
+
+                    <div class="action-group">
+                        <button class="filter-btn clear-btn" onclick="clearCompleted()">Clear Completed</button>
+                        <button class="filter-btn clear-btn" onclick="clearAllTasks()">Clear All Tasks</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="task-list">
+
+                <div id="tasks"></div>
+            </div>
+
+            <aside class="edit-panel" id="edit-panel">
+                <div class="edit-panel-header">
+                    <h2>Edit Task</h2>
+                    <button class="edit-panel-close" onclick="closeEditPanel()">&times;</button>
+                </div>
+
+                <div class="edit-panel-body">
+                    <label class="edit-panel-label">
+                        Task
+                        <input class="inp" id="edit-panel-title">
+                    </label>
+
+                    <label class="edit-panel-label">
+                        Category
+                        <select class="inp" id="edit-panel-category">
+                            <option value="">Select a category</option>
+                            <option>Work</option>
+                            <option>Personal</option>
+                            <option>Shopping</option>
+                            <option>Health</option>
+                            <option>Education</option>
+                        </select>
+                    </label>
+
+                    <label class="edit-panel-label">
+                        Priority
+                        <select class="inp" id="edit-panel-priority">
+                            <option value="medium">Priority: Medium</option>
+                            <option value="high">Priority: High</option>
+                            <option value="low">Priority: Low</option>
+                        </select>
+                    </label>
+
+                    <label class="edit-panel-label">
+                        Date
+                        <input type="date" class="inp" id="edit-panel-date">
+                    </label>
+                </div>
+
+                <div class="edit-panel-actions">
+                    <button class="filter-btn" onclick="closeEditPanel()">Cancel</button>
+                    <button class="filter-btn save-edit-btn" onclick="saveEditPanel()">Save</button>
+                </div>
+            </aside>
+
+            <aside class="note-panel" id="note-panel">
+                <div class="note-panel-header">
+                    <h2>Task Note</h2>
+                    <button class="note-panel-close" onclick="closeNotePanel()">&times;</button>
+                </div>
+
+                <textarea class="note-textarea" id="note-panel-text" placeholder="Write a note..."></textarea>
+
+                <div class="note-panel-actions">
+                    <button class="filter-btn" onclick="closeNotePanel()">Cancel</button>
+                    <button class="filter-btn save-edit-btn" onclick="saveNotePanel()">Save</button>
+                </div>
+            </aside>
+
+
+            <div class="confirm-overlay" id="confirm-overlay" onclick="closeConfirmPopup()">
+                <div class="confirm-modal" onclick="event.stopPropagation()">
+                    <h3 id="confirm-title">Clear completed tasks?</h3>
+                    <p id="confirm-message">This will remove all completed tasks.</p>
+
+                    <div class="confirm-actions">
+                        <button class="filter-btn" onclick="closeConfirmPopup()">Cancel</button>
+                        <button class="filter-btn confirm-danger" id="confirm-action-btn">Clear</button>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <script src="script.js"></script>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
